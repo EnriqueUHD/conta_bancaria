@@ -6,12 +6,14 @@ export function main() {
 
     let opcao: number;
 
-    const conta: Conta = new Conta(1, 123, 1, "Adriana", 10000);
-    conta.visualizar();
-    conta.sacar(10500);
-    conta.visualizar();
-    conta.depositar(5000);
-    conta.visualizar();
+    const conta1: Conta = new Conta(1, 123, 1, "Rayane", 1000000);
+    conta1.visualizar();
+    conta1.depositar(200000);
+    conta1.sacar(3000);
+    const conta2: Conta = new Conta(2, 123,2, "Enrique",210000);
+    conta2.visualizar();
+    conta2.depositar(2000);
+    conta2.sacar(700000);
 
     while (true) {
 
