@@ -22,12 +22,6 @@ export function main() {
     conta2.depositar(2000);
     conta2.visualizar();
     
-    const conta3: Conta = new Conta(3, 123, 1, "Adriana", 10000);
-    conta3.visualizar();
-    conta3.sacar(105000);
-    conta3.visualizar();
-    conta3.depositar(5000);
-    conta3.visualizar();
 
     while (true) {
 
