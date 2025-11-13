@@ -3,25 +3,16 @@ import { colors } from './util/Colors';
 import { Conta } from "./Model/Conta";
 import { ContaCorrente } from "./Model/ContaCorrente";
 import { ContaPoupanca } from "./Model/ContaPoupanca";
+import { ContaController } from "./controller/ContaController";
+import { read } from "fs";
 
 export function main() {
 
-    let opcao: number;
+    let contas: ContaController = new ContaController();
 
-    const conta1: ContaCorrente = new ContaCorrente(1, 123, 1, "Rayane", 1000000, 200000);
-    conta1.visualizar();
-    conta1.sacar(2000)
-    conta1.visualizar();
-    conta1.depositar(200000);
-    conta1.visualizar();
-
-    const conta2: ContaPoupanca = new ContaPoupanca(2, 123,2, "Enrique",210000, 18);
-    conta2.visualizar();
-    conta2.sacar(700000);
-    conta2.visualizar();
-    conta2.depositar(2000);
-    conta2.visualizar();
-    
+    let opcao, numero, agencia, tipo, saldo, limite, aniversario: number;
+    let titular:string;
+    const tiposContas = ['Conta Corrente', 'Conta Poupanca'];
 
     while (true) {
 
@@ -62,29 +53,101 @@ export function main() {
                 console.log(colors.fg.whitestrong, 
                     "\n\nCriar Conta\n\n", colors.reset);
                 
+                console.log("Digite o Número da agência: ");
+                agencia = readlinesync.questionInt("");
+                
+                console.log("Digite o Nome do Titular da conta: ");
+                titular = readlinesync.question("");
+                
+                console.log("Digite o tipo da Conta: ");
+                tipo = readlinesync.keyInSelect(tiposContas, "", {cancel: false}) + 1;
+
+                console.log("\nDigite o Saldo da conta (R$): ");
+                saldo = readlinesync.questionFloat("");
+
+                switch(tipo){
+                    case 1:
+                        console.log("Digite o Limite da Conta (R$): ");
+                        limite = readlinesync.questionFloat("");
+                        contas.cadastrar(
+                            new ContaCorrente(contas.gerarNumero(), agencia, tipo, titular, saldo, limite));
+                        break;
+                    case 2:
+                        console.log("Digite o Dia do aniversário da Conta Poupança: ");
+                        aniversario = readlinesync.questionInt("");
+                        contas.cadastrar(new ContaPoupanca(contas.gerarNumero(), agencia, tipo, titular, saldo, aniversario));
+                        break;
+                }
+                    
                 keyPress()
                 break;
             case 2:
                 console.log(colors.fg.whitestrong, 
                     "\n\nListar todas as Contas\n\n", colors.reset);
 
+                    contas.listarTodas();
+
                 keyPress()
                 break;
             case 3:
                 console.log(colors.fg.whitestrong, 
                     "\n\nConsultar dados da Conta - por número\n\n", colors.reset);
+                
+                console.log("Digite o número da Conta: ");
+                numero = readlinesync.questionInt("");
+                contas.procurarPorNumero(numero);
 
                 keyPress()
                 break;
             case 4:
                 console.log(colors.fg.whitestrong, 
                     "\n\nAtualizar dados da Conta\n\n", colors.reset);
+                
+                console.log("Digite o número da Conta: ");
+                numero = readlinesync.questionInt("");
+
+                let conta = contas.buscarNoArray(numero);
+
+                if(conta != null){
+                    
+                    console.log("Digite o Número da agência: ");
+                    agencia = readlinesync.questionInt("");
+
+                    console.log("Digite o Nome do Titular da conta: ");
+                    titular = readlinesync.question("");
+
+                    tipo = conta.tipo;
+
+                    console.log("\nDigite o Saldo da conta (R$): ");
+                    saldo = readlinesync.questionFloat("");
+
+                    switch (tipo){
+                        case 1:
+                            console.log("Digite o Limite da Conta (R$): ");
+                            limite = readlinesync.questionFloat("");
+                            contas.atualizar(
+                                new ContaCorrente(numero, agencia, tipo, titular, saldo, limite));
+                            break;
+                        case 2:
+                            console.log("Digite o Dia do aniversário da Conta Poupança: ");
+                            aniversario = readlinesync.questionFloat("");
+                            contas.atualizar(new ContaPoupanca(numero, agencia, tipo, titular, saldo, 
+                                aniversario));
+                            break;
+                    }
+                } else {
+                    console.log(colors.fg.red, "\nA Conta numero: " + numero + " não foi encontrada!", colors.reset);
+                }
 
                 keyPress()
                 break;
             case 5:
                 console.log(colors.fg.whitestrong, 
                     "\n\nApagar uma Conta\n\n", colors.reset);
+                
+                console.log("Digite o número da Conta: ");
+                numero = readlinesync.questionInt("");
+                contas.deletar(numero)
 
                 keyPress()
                 break;
