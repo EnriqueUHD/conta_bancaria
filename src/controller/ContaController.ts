@@ -79,7 +79,7 @@ export class ContaController implements contaRepository {
         console.log(colors.fg.red,"\nA Conta numero: " + numero + 
             " não foi encontrada!", colors.reset);
     }
-    transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {
+    public transferir(numeroOrigem: number, numeroDestino: number, valor: number): void {
         let contaOrigem = this.buscarNoArray(numeroOrigem);
         let contaDestino = this.buscarNoArray(numeroDestino);
 
